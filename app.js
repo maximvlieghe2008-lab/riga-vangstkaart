@@ -307,6 +307,8 @@ async function start(){
  map.touchPitch.enable();map.keyboard.enable();
  const shapeAt=e=>map.getLayer('stf')&&map.queryRenderedFeatures(e.point,{layers:['stl','stc','stf']})[0]?.properties.id;
  map.on('click',e=>{if(S.placing)return spot(e.lngLat);tell({lng:e.lngLat.lng,lat:e.lngLat.lat});if(S.view!='form'){const id=shapeAt(e);if(id)return open(id)}if(phone())up(false)});
+ // straight from the finger: the map's own dragstart waits for a drawn frame, too late on a slow phone
+ $('#map').addEventListener('touchmove',()=>{if(phone())up(false)},{passive:true});
  map.on('dragstart',()=>{if(phone())up(false)});
  map.on('mousemove',e=>{tell({lng:+e.lngLat.lng.toFixed(6),lat:+e.lngLat.lat.toFixed(6)});map.getCanvas().style.cursor=!S.placing&&S.view!='form'&&shapeAt(e)?'pointer':''});map.getCanvas().addEventListener('mouseleave',()=>tell({lng:null,lat:null}));
  map.on('render',moveLabels);map.on('move',sizes);map.on('moveend',pickLabels);let lt=0;map.on('move',()=>{if(Date.now()-lt>160){lt=Date.now();pickLabels()}});
