@@ -38,8 +38,8 @@ header h1{font-size:26px;font-weight:700;white-space:nowrap;flex:1;overflow:hidd
 main{position:relative;flex:1;min-height:0;display:flex}
 #panel{width:340px;flex:none;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:4;min-height:0}
 #stage{position:relative;flex:1;overflow:hidden;background:light-dark(#cfe0dc,#0a1a1d)}
-#map{position:absolute;inset:0}
-#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#map{position:absolute;inset:0;isolation:isolate}
+#labels{font-family:Barlow,"Segoe UI",sans-serif;position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;line-height:1.1;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg);opacity:0;will-change:transform}
 .lb.show{opacity:1}
 .lb.river{font-style:italic;font-weight:500;font-size:16px;color:#fff;text-shadow:0 1px 3px #04303a,0 0 6px #04303a}
@@ -150,7 +150,12 @@ header{padding-top:max(8px,env(safe-area-inset-top))!important}
 @media(max-width:640px){
  header{padding:6px 10px;gap:7px}header h1{font-size:20px}
  .lang button{min-width:38px}.hb{padding:0 9px}
- #panel{z-index:5}
+ body{position:fixed;inset:0;height:auto;overscroll-behavior:none}
+ #panel{z-index:5;height:min(58%,520px);transform:translateY(calc(100% - 52px - env(safe-area-inset-bottom)))}
+ #grip{touch-action:none;cursor:grab;padding:8px 16px 0;white-space:nowrap}
+ .scrolly{overscroll-behavior:contain;padding-top:6px}
+ #zin,#zout,#rl,#rr{display:none}
+ #go{max-width:132px}.stack button{height:46px;width:46px}
  #adds{bottom:78px;width:calc(100% - 24px);gap:8px}#adds .btn{flex:1;padding:0 6px;font-size:16px}
  #tip{top:auto;left:12px;bottom:78px;width:calc(100% - 24px);max-width:none;flex-wrap:wrap;gap:8px;padding:12px}#tip span{flex:1 0 100%}#tip button{flex:1;min-height:44px}
  #toast{bottom:210px;width:max-content;max-width:calc(100% - 24px)}
